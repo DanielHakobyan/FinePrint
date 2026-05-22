@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinePrint — Privacy Analysis Dashboard</title>
+  <meta name="description"
+    content="View your full privacy analysis history across all analyzed websites. Powered by FinePrint AI." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <script src="icons.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="dash-layout">
+
+    <!-- Header Bar -->
+    <header class="dash-header">
+      <div class="dash-brand">
+        <div class="dash-brand-icon-wrap">
+          <i data-lucide="shield" class="dash-shield-icon"></i>
+        </div>
+        <div>
+          <div class="dash-brand-name">FinePrint</div>
+          <div class="dash-brand-tag">Privacy Analysis Dashboard</div>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <button id="exportBtn" class="btn btn-ghost">
+          <i data-lucide="download" class="btn-icon"></i>
+          Export JSON
+        </button>
+        <button id="clearBtn" class="btn btn-ghost btn-ghost-danger">
+          <i data-lucide="trash-2" class="btn-icon"></i>
+          Clear History
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip" id="statsStrip">
+      <div class="stat-card stat-card-total">
+        <div class="stat-card-icon"><i data-lucide="shield" class="stat-icon"></i></div>
+        <div class="stat-num" id="sTotal">0</div>
+        <div class="stat-lbl">Total Analyzed</div>
+      </div>
+      <div class="stat-card stat-card-safe">
+        <div class="stat-card-icon"><i data-lucide="shield-check" class="stat-icon"></i></div>
+        <div class="stat-num safe-text" id="sSafe">0</div>
+        <div class="stat-lbl">Safe</div>
+      </div>
+      <div class="stat-card stat-card-warning">
+        <div class="stat-card-icon"><i data-lucide="alert-triangle" class="stat-icon"></i></div>
+        <div class="stat-num warning-text" id="sWarning">0</div>
+        <div class="stat-lbl">Warnings</div>
+      </div>
+      <div class="stat-card stat-card-danger">
+        <div class="stat-card-icon"><i data-lucide="shield-x" class="stat-icon"></i></div>
+        <div class="stat-num danger-text" id="sDanger">0</div>
+        <div class="stat-lbl">Dangers</div>
+      </div>
+    </div>
+
+    <!-- Filter Bar + Search -->
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-pills">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="safe">
+          <i data-lucide="shield-check" class="filter-icon"></i> Safe
+        </button>
+        <button class="filter-btn" data-filter="warning">
+          <i data-lucide="alert-triangle" class="filter-icon"></i> Warning
+        </button>
+        <button class="filter-btn" data-filter="danger">
+          <i data-lucide="shield-x" class="filter-icon"></i> Danger
+        </button>
+      </div>
+      <div class="search-wrap">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" class="search-input" id="dashSearch" placeholder="Search domains…" />
+      </div>
+    </div>
+
+    <!-- History Cards Grid -->
+    <div class="table-wrapper">
+      <!-- Column Headers -->
+      <div class="grid-header">
+        <div class="gh-domain">Domain</div>
+        <div class="gh-date">Date</div>
+        <div class="gh-type">Type</div>
+        <div class="gh-verdict">Verdict</div>
+        <div class="gh-score">Score</div>
+        <div class="gh-flag">Top Flag</div>
+        <div class="gh-arrow"></div>
+      </div>
+      <!-- Body -->
+      <table id="historyTable" class="hidden-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Verdict</th>
+            <th>Score</th>
+            <th>Top Flag</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr>
+            <td colspan="6">
+              <div class="table-placeholder">
+                <span><i data-lucide="shield" class="placeholder-icon"></i></span>
+                Loading history…
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Visual card rows (driven by dashboard.js via historyBody) -->
+      <div class="cards-container" id="cardsContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- Detail Side Panel -->
+  <div class="panel-overlay" id="panelOverlay"></div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="panel-header">
+      <div class="panel-title" id="panelTitle">Analysis Details</div>
+      <button class="panel-close" id="panelClose">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="dashboard-ui.js"></script>
+</body>
+
+</html>

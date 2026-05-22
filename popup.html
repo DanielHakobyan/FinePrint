@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinePrint — AI Privacy Guardian</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <script src="icons.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="popup-container">
+
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="brand-icon-wrap">
+          <i data-lucide="shield" class="brand-shield-icon"></i>
+        </div>
+        <div>
+          <div class="brand-name">FinePrint</div>
+          <div class="brand-tag">AI Privacy Guardian</div>
+        </div>
+      </div>
+      <label class="toggle" title="Enable / Disable FinePrint">
+        <input type="checkbox" id="enableToggle" checked />
+        <span class="toggle-track"></span>
+      </label>
+    </header>
+
+    <!-- API Key Section -->
+    <section class="card" id="apiKeySection">
+      <div class="section-label">
+        <i data-lucide="key-round" class="label-icon"></i>
+        Groq API Key
+      </div>
+      <input type="password" id="apiKeyInput" placeholder="gsk_••••••••••••••••" class="input-field" />
+      <button id="saveKeyBtn" class="btn btn-primary btn-full">
+        <i data-lucide="save" class="btn-icon"></i>
+        Save API Key
+      </button>
+      <div id="keyStatus" class="key-status"></div>
+      <a href="https://console.groq.com" target="_blank" class="hint-link">
+        <i data-lucide="external-link" class="hint-icon"></i>
+        Get a free key at console.groq.com
+      </a>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-row-popup">
+      <div class="stat-pill stat-pill-total">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-lbl">ANALYZED</div>
+      </div>
+      <div class="stat-pill stat-pill-warning">
+        <div class="stat-num" id="statWarning">0</div>
+        <div class="stat-lbl">WARNINGS</div>
+      </div>
+      <div class="stat-pill stat-pill-danger">
+        <div class="stat-num" id="statDanger">0</div>
+        <div class="stat-lbl">DANGERS</div>
+      </div>
+    </section>
+
+    <!-- Recent Sites -->
+    <section class="card card-recent">
+      <div class="section-label">
+        <i data-lucide="clock" class="label-icon"></i>
+        Recent Sites
+      </div>
+      <div id="recentList" class="recent-list">
+        <div class="empty-state">No sites analyzed yet</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <button id="openDashboard" class="btn btn-ghost btn-full btn-dashboard">
+        <i data-lucide="clock" class="btn-icon"></i>
+        View Full History
+        <i data-lucide="external-link" class="btn-icon btn-icon-right"></i>
+      </button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
